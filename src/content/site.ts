@@ -34,8 +34,8 @@ export const brand = {
 export const nav = [
   { label: "Home", href: "#home" },
   { label: "Our Story", href: "#story" },
-  { label: "Community", href: "#community" },
   { label: "Events", href: "#events" },
+  { label: "Media", href: "#media" },
   { label: "Contact", href: "#contact" },
 ];
 

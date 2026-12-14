@@ -12,6 +12,7 @@ import { GallerySection } from "@/components/site/GallerySection";
 import { NewsletterSection } from "@/components/site/NewsletterSection";
 import { ContactSection } from "@/components/site/ContactSection";
 import { Footer } from "@/components/site/Footer";
+import { MediaOverlay } from "@/components/site/MediaOverlay";
 
 const title = "Just Us Boys Africa — No Pressure. Just Direction.";
 const description = "Just men building men. A safe space in Lagos and across Africa for connection, expression, and conversations that actually matter.";
@@ -42,6 +43,7 @@ function Index() {
         <CommunityCTA />
         <EventsSection />
         <GallerySection />
+        <MediaOverlay open={false} onClose={() => {}} />
         <NewsletterSection />
         <ContactSection />
       </main>

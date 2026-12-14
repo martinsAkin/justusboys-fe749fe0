@@ -3,10 +3,13 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { brand, nav, WA_COMMUNITY_URL } from "@/content/site";
+import { MediaOverlay } from "./MediaOverlay";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [mediaOpen, setMediaOpen] = useState(false);
+
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
     on();
@@ -33,14 +36,20 @@ export function Navbar() {
         </a>
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {nav.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="eyebrow text-foreground/80 transition-colors hover:text-primary"
-            >
-              {n.label}
-            </a>
-          ))}
+              <a
+                key={n.href}
+                href={n.label === "Media" ? undefined : n.href}
+                onClick={(e) => {
+                  if (n.label === "Media") {
+                    e.preventDefault();
+                    setMediaOpen(true);
+                  }
+                }}
+                className="eyebrow text-foreground/80 transition-colors hover:text-primary"
+              >
+                {n.label}
+              </a>
+            ))}
           <a href={WA_COMMUNITY_URL} target="_blank" rel="noreferrer" className="btn-primary !min-h-11">
             Join the circle <ArrowUpRight className="h-4 w-4" />
           </a>
@@ -82,11 +91,20 @@ export function Navbar() {
                   transition={{ delay: 0.05 * i + 0.1 }}
                 >
                   <a
-                    href={n.href}
-                    onClick={() => setOpen(false)}
+                    href={n.label === "Media" ? undefined : n.href}
+                    onClick={(e) => {
+                      if (n.label === "Media") {
+                        e.preventDefault();
+                        setMediaOpen(true);
+                      }
+
+                      setOpen(false);
+                    }}
                     className="font-display block border-b border-border py-4 text-4xl hover:text-primary"
                   >
-                    <span className="eyebrow mr-3 align-middle text-primary">0{i + 1}</span>
+                    <span className="eyebrow mr-3 align-middle text-primary">
+                      0{i + 1}
+                    </span>
                     {n.label}
                   </a>
                 </motion.li>
@@ -105,6 +123,11 @@ export function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
+
+      <MediaOverlay
+        open={mediaOpen}
+        onClose={() => setMediaOpen(false)}
+      />
     </header>
   );
 }
