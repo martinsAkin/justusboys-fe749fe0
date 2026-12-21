@@ -43,8 +43,8 @@ export const images = { hero, mission, circle };
 
 // Edit these numbers freely — they animate in on scroll.
 export const stats = [
-  { value: 200, suffix: "+", label: "Men reached through the community." },
-  { value: 1, suffix: "+", label: "Gatherings and community experiences." },
+  { value: 250, suffix: "+", label: "Men reached through the community." },
+  { value: 2, suffix: "+", label: "Gatherings and community experiences." },
   { value: 10, suffix: "+", label: "Mentors, professionals and experienced voices." },
   { value: 1, suffix: "", label: "Community moving forward together." },
 ];
@@ -66,20 +66,31 @@ export type CommunityEvent = {
   /** Used only when `date` is null. */
   fallbackStatus: EventStatus;
   image: string;
-  link: string;
+  link?: string;
   linkLabel: string;
 };
 
 // Add new events to this list — the section renders all of them.
+const InternationalMensDay = "https://res.cloudinary.com/cqoinyu6/image/upload/v1797870880/IMG_4366.png";
 export const events: CommunityEvent[] = [
   {
     title: "JustUsBoys Inaugural Event",
     location: "Lagos",
     time: "10:00 AM",
-    date: "2024-03-31",
+    date: "2026-10-31",
     fallbackStatus: "past",
     image: flyer,
     link: "https://tinyurl.com/2x3whnhw",
+    linkLabel: "Event details",
+  },
+  {
+    title: "JustUsBoys Int'l Men's Day Gathering",
+    location: "Lagos",
+    time: "03:00 PM",
+    date: "2026-11-22",
+    fallbackStatus: "past",
+    image: InternationalMensDay,
+    // link: InternationalMensDay,
     linkLabel: "Event details",
   },
 ];
