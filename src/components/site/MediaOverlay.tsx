@@ -23,7 +23,7 @@ const PIXIESET_URL = "https://tunesshot.pixieset.com/justusboys/";
 
 const videos = [
   { id: 1, title: "Inaugural Event Interview-01", url: "https://res.cloudinary.com/cqoinyu6/video/upload/v1797873359/IMG_4201.mov" },
-  { id: 2, title: "Video collection 02", url: "" },
+  { id: 2, title: "Inaugural Event Highlight", url: "https://res.cloudinary.com/cqoinyu6/video/upload/v1797882526/IMG_4148.mov" },
   { id: 3, title: "Video collection 03", url: "" },
   { id: 4, title: "Video collection 04", url: "" },
 ];
@@ -164,7 +164,7 @@ export function MediaOverlay({
     <AnimatePresence>
       {open && (
         <motion.div
-        className="fixed inset-0 z-[99999]flex h-[100dvh] w-screen items-start justify-center overflow-hidden bg-black/90 backdrop-blur-xl p-0 sm:items-center sm:p-4"
+        className="fixed inset-0 z-[99999] flex h-[100dvh] w-screen items-start justify-center overflow-hidden bg-black/90 backdrop-blur-xl p-0 sm:items-center sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
